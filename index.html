@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Doe — Designer graphique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1714;
+      --paper:  #f4f0eb;
+      --accent: #c0392b;
+      --muted:  #8a8480;
+      --border: rgba(26,23,20,.15);
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── GRAIN OVERLAY ────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .5;
+    }
+
+    /* ── LAYOUT ───────────────────────────────────────────────── */
+    .site-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── HEADER ───────────────────────────────────────────────── */
+    header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto auto auto;
+      column-gap: 3rem;
+      align-items: start;
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-wrap {
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+
+    #avatar {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      filter: grayscale(20%);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--border), 6px 6px 0 var(--accent);
+    }
+
+    .label {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      font-weight: 400;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .4rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin-bottom: .3rem;
+    }
+
+    .tagline {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+
+    .contact-row {
+      margin-top: .8rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-row a {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+      transition: color .2s, border-color .2s;
+    }
+
+    .contact-row a:hover { color: var(--accent); }
+
+    /* ── MAIN GRID ────────────────────────────────────────────── */
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:nth-child(odd) { padding-right: 2.5rem; border-right: 1px solid var(--border); }
+    section:nth-child(even) { padding-left: 2.5rem; }
+
+    /* full-width sections */
+    section.full {
+      grid-column: 1 / -1;
+      padding-left: 0;
+      padding-right: 0;
+      border-right: none;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.6rem;
+      letter-spacing: -.01em;
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 2px;
+      background: var(--accent);
+      margin-top: .4rem;
+    }
+
+    /* ── EXPERIENCE ENTRIES ───────────────────────────────────── */
+    .entry {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: .4rem 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-date {
+      font-size: .65rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      padding-top: .15rem;
+    }
+
+    .entry-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .entry-sub {
+      grid-column: 2;
+      font-size: .7rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── COMPETENCES ──────────────────────────────────────────── */
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .72rem;
+    }
+
+    .skill-list li:last-child { border-bottom: none; }
+
+    .skill-bar {
+      width: 80px;
+      height: 2px;
+      background: var(--border);
+      position: relative;
+    }
+
+    .skill-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .skill-bar[data-level="5"]::after { width: 100%; }
+    .skill-bar[data-level="4"]::after { width: 80%; }
+    .skill-bar[data-level="3"]::after { width: 60%; }
+    .skill-bar[data-level="2"]::after { width: 40%; }
+
+    /* ── RESEAUX ──────────────────────────────────────────────── */
+    .social-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .social-list li a {
+      font-size: .72rem;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      transition: color .2s;
+    }
+
+    .social-list li a::before {
+      content: '→';
+      color: var(--accent);
+      font-size: .7rem;
+    }
+
+    .social-list li a:hover { color: var(--accent); }
+
+    /* ── PROJETS ──────────────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--ink);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .6;
+      transition: opacity .4s, transform .5s;
+      display: block;
+    }
+
+    .project-card:hover img { opacity: .3; transform: scale(1.04); }
+
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(26,23,20,.7));
+    }
+
+    .project-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--paper);
+      line-height: 1.2;
+    }
+
+    .project-info span {
+      font-size: .6rem;
+      color: rgba(244,240,235,.6);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      padding: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: .62rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      header {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        text-align: center;
+        gap: 1.2rem;
+      }
+
+      .avatar-wrap { margin: 0 auto; }
+
+      #avatar { width: 110px; height: 110px; }
+
+      .contact-row { justify-content: center; }
+
+      main { grid-template-columns: 1fr; }
+
+      section:nth-child(odd) {
+        padding-right: 0;
+        border-right: none;
+      }
+
+      section:nth-child(even) { padding-left: 0; }
+
+      .entry { grid-template-columns: 5.5rem 1fr; }
+
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .site-wrapper { padding: 0 1.2rem; }
+
+      h1 { font-size: 2.4rem; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── FADE-IN ANIMATION ────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    header, section, footer {
+      animation: fadeUp .5s ease both;
+    }
+
+    header { animation-delay: .05s; }
+    section:nth-child(1) { animation-delay: .12s; }
+    section:nth-child(2) { animation-delay: .18s; }
+    section:nth-child(3) { animation-delay: .24s; }
+    section:nth-child(4) { animation-delay: .30s; }
+    section:nth-child(5) { animation-delay: .36s; }
+    section:nth-child(6) { animation-delay: .42s; }
+    footer { animation-delay: .48s; }
+  </style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header>
+    <div class="avatar-wrap">
+      <img id="avatar" src="profile.png" alt="John Doe">
+    </div>
+
+    <div>
+      <p class="label">Designer graphique · Paris</p>
+      <h1>John<br><em>Doe</em></h1>
+      <p class="tagline">Identité visuelle · Typographie · Direction artistique</p>
+      <div class="contact-row">
+        <a href="mailto:john@doe.com">john@doe.com</a>
+        <a href="#">+33 6 12 34 56 78</a>
+        <a href="#">Disponible dès septembre 2025</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ───────────────────────────────────────────────── -->
+  <main>
+
+    <!-- EXPÉRIENCES -->
+    <section>
+      <p class="label">01</p>
+      <h2>Expériences</h2>
+
+      <div class="entry">
+        <span class="entry-date">2022 — 2024</span>
+        <span class="entry-title">Studio Bold — Designer junior</span>
+        <span class="entry-sub">Conception d'identités visuelles pour des clients dans le secteur culturel et la mode. Suivi de production print, déclinaisons digitales, relation fournisseurs.</span>
+      </div>
+
+      <div class="entry">
+        <span class="entry-date">2020 — 2022</span>
+        <span class="entry-title">Indépendant — Identités visuelles</span>
+        <span class="entry-sub">Accompagnement de structures indépendantes (restauration, musique, artisanat) sur la création de logotypes, chartes graphiques et supports de communication.</span>
+      </div>
+
+      <div class="entry">
+        <span class="entry-date">2019</span>
+        <span class="entry-title">Agence Forme — Stage</span>
+        <span class="entry-sub">Mise en page éditoriale, préparation des fichiers BAT et participation aux briefs clients.</span>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section>
+      <p class="label">02</p>
+      <h2>Compétences</h2>
+
+      <ul class="skill-list">
+        <li>Identité visuelle <span class="skill-bar" data-level="5"></span></li>
+        <li>Adobe Illustrator <span class="skill-bar" data-level="5"></span></li>
+        <li>Adobe InDesign <span class="skill-bar" data-level="5"></span></li>
+        <li>Photoshop <span class="skill-bar" data-level="4"></span></li>
+        <li>Figma <span class="skill-bar" data-level="4"></span></li>
+        <li>HTML / CSS <span class="skill-bar" data-level="3"></span></li>
+        <li>Motion design <span class="skill-bar" data-level="2"></span></li>
+      </ul>
+    </section>
+
+    <!-- FORMATION -->
+    <section>
+      <p class="label">03</p>
+      <h2>Formation</h2>
+
+      <div class="entry">
+        <span class="entry-date">2018 — 2020</span>
+        <span class="entry-title">
+          <a href="https://www.ecole-conde.fr/" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--accent)">École de Condé</a>
+           — DN MADE Communication
+        </span>
+        <span class="entry-sub">Spécialisation graphisme et typographie. Mention. Projet de diplôme : refonte de l'identité visuelle du Festival de Marseille.</span>
+      </div>
+
+      <div class="entry">
+        <span class="entry-date">2018</span>
+        <span class="entry-title">Lycée Pasteur — Bac STD2A</span>
+        <span class="entry-sub">Sciences et technologies du design et des arts appliqués.</span>
+      </div>
+    </section>
+
+    <!-- RÉSEAUX SOCIAUX -->
+    <section>
+      <p class="label">04</p>
+      <h2>Réseaux</h2>
+
+      <ul class="social-list">
+        <li><a href="#">LinkedIn — john-doe-design</a></li>
+        <li><a href="#">Behance — johndoe</a></li>
+        <li><a href="#">Instagram — @johndoe.design</a></li>
+        <li><a href="#">Are.na — john-doe</a></li>
+      </ul>
+    </section>
+
+    <!-- PROJETS (full width) -->
+    <section class="full">
+      <p class="label">05</p>
+      <h2>Projets sélectionnés</h2>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&auto=format&fit=crop&q=60" alt="Identité Volta Records">
+          <div class="project-info">
+            <h3>Volta Records</h3>
+            <span>Identité visuelle · 2024</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1637079809753-fea2fc34f383?w=600&auto=format&fit=crop&q=60" alt="Catalogue Maison Brunet">
+          <div class="project-info">
+            <h3>Maison Brunet</h3>
+            <span>Édition · 2023</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=60" alt="Festival de Marseille">
+          <div class="project-info">
+            <h3>Festival de Marseille</h3>
+            <span>Signalétique · Diplôme 2020</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <p>© 2025 John Doe</p>
+    <p>Paris, France · Disponible en freelance</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
